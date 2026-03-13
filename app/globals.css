@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Satoshi", "General Sans", system-ui, sans-serif;
+  background: #0b0c0f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(216, 164, 26, 0.3);
+  color: #e7e9ee;
+}
+
+/* ---- Noise overlay for depth ---- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ---- Panels ---- */
+.surface-card {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(21, 24, 32, 0.7);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+}
+
+.dark-card {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(18px);
+}
+
+.premium-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121418;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.premium-dark-panel {
+  border: 1px solid rgba(20, 22, 28, 1);
+  background: #0b0c0f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.gold-outline {
+  box-shadow:
+    inset 0 0 0 1px rgba(216, 164, 26, 0.25);
+}
+
+/* ---- Hero ---- */
+.hero-mesh {
+  background: #0b0c0f;
+}
+
+/* ---- Signal / Grid patterns ---- */
+.signal-track {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 24px, 24px 100%;
+}
+
+.signal-bar {
+  min-height: 22%;
+  transform-origin: bottom;
+  box-shadow: 0 0 20px rgba(216, 164, 26, 0.18);
+}
+
+/* ---- CTA shell ---- */
+.cta-shell {
+  background: #121418;
+}
+
+.cta-sheen {
+  animation: kaizen-sheen 7s linear infinite;
+}
+
+@keyframes kaizen-sheen {
+  from { transform: translateX(0); }
+  to { transform: translateX(320%); }
+}
+
+/* ---- Scroll indicator ---- */
+.scroll-indicator {
+  animation: scroll-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes scroll-hint {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 0.65; transform: translateY(6px); }
+}
+
+/* ---- Card transitions ---- */
+.premium-panel,
+.premium-dark-panel {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease;
+}
+
+.premium-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.premium-dark-panel:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ---- System label style ---- */
+.system-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator,
+  .cta-sheen {
+    animation: none;
+  }
+  .premium-panel,
+  .premium-dark-panel {
+    transition: none;
+  }
+}
